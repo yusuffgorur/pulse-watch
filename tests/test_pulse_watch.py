@@ -64,7 +64,7 @@ class TestPulseWatch(unittest.TestCase):
             digest = write_digest(first, root / "digest.md")
             content = digest.read_text(encoding="utf-8")
             self.assertIn("New SQLite Automation Toolkit", content)
-            self.assertIn("Pulse Watch Digest", format_markdown_digest(first))
+            self.assertIn("Pulse Watch Özeti", format_markdown_digest(first))
 
 
 if __name__ == "__main__":

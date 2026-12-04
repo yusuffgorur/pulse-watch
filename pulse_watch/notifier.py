@@ -9,9 +9,9 @@ from .storage import FeedItem
 
 def format_markdown_digest(items: list[FeedItem]) -> str:
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    lines = [f"# Pulse Watch Digest ({stamp})", ""]
+    lines = [f"# Pulse Watch Özeti ({stamp})", ""]
     if not items:
-        lines.append("No new matching items.")
+        lines.append("Yeni eşleşen içerik bulunamadı.")
         return "\n".join(lines) + "\n"
 
     for item in items:

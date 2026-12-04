@@ -11,7 +11,7 @@ def main() -> int:
     args = parser.parse_args()
 
     items = run_from_file(args.config, dry_run=args.dry_run)
-    print(f"Found {len(items)} new matching item(s).")
+    print(f"{len(items)} yeni eşleşen içerik bulundu.")
     return 0
 
 

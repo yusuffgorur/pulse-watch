@@ -16,7 +16,7 @@ def run_once(config: WatchConfig, dry_run: bool = False) -> list[FeedItem]:
         try:
             items = fetch_feed(feed.url, source_name=feed.name)
         except (urllib.error.URLError, TimeoutError, ValueError) as exc:
-            print(f"Failed to fetch {feed.name}: {exc}", file=sys.stderr)
+            print(f"{feed.name} akışı alınamadı: {exc}", file=sys.stderr)
             continue
 
         keywords = feed.keywords or config.global_keywords
