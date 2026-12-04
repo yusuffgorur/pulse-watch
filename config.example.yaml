@@ -1,0 +1,23 @@
+db_path: data/pulse_watch.db
+digest_path: output/digest.md
+
+keywords:
+  - python
+  - ai
+  - automation
+  - release
+
+feeds:
+  - name: Python Insider
+    url: https://blog.python.org/feeds/posts/default
+    keywords:
+      - release
+      - python
+  - name: Hacker News Frontpage
+    url: https://hnrss.org/frontpage
+    keywords:
+      - python
+      - llm
+      - sqlite
+  - name: GitHub Blog
+    url: https://github.blog/feed/
