@@ -1,24 +1,24 @@
 # pulse-watch
 
-Automated RSS/Atom feed tracker that filters incoming posts by keyword, deduplicates them in SQLite, writes a Markdown digest, and optionally sends Discord or Telegram alerts.
+RSS ve Atom akışlarını anahtar kelimelere göre filtreleyen, SQLite ile tekrarları engelleyen, Markdown özeti çıkaran ve isteğe bağlı Discord/Telegram bildirimi gönderen otomasyon botu.
 
-## Features
+## Özellikler
 
-- Parses both RSS 2.0 and Atom XML feeds with zero heavy scraping dependencies
-- Per-feed and global keyword matching
-- Persistent SQLite state so items are never reported twice
-- Markdown digest output plus optional Discord and Telegram webhook notifications
-- Includes a GitHub Actions workflow to run automatically on a schedule
+- Ek ağır kütüphane gerektirmeden RSS 2.0 ve Atom XML akışlarını ayrıştırır
+- Kaynak bazlı veya genel anahtar kelime filtrelemesi yapar
+- Görülen içerikleri SQLite veritabanında saklayarak aynı öğeyi iki kez bildirmez
+- Markdown özet dosyası üretir; istenirse Discord ve Telegram webhook bildirimleri gönderir
+- GitHub Actions üzerinde belirli aralıklarla otomatik çalışmaya hazır iş akışı içerir
 
-## Setup
+## Kurulum
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Copy and edit `config.example.yaml` with the feeds and keywords you want to track.
+Takip etmek istediğin kaynakları ve anahtar kelimeleri düzenlemek için `config.example.yaml` dosyasını kullanabilirsin.
 
-Optional environment variables for notifications:
+İsteğe bağlı bildirim ortam değişkenleri:
 
 ```bash
 export DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/..."
@@ -26,21 +26,21 @@ export TELEGRAM_BOT_TOKEN="..."
 export TELEGRAM_CHAT_ID="..."
 ```
 
-## Usage
+## Kullanım
 
-Dry run without saving state or sending alerts:
+Veritabanını güncellemeden ve bildirim göndermeden test et (`--dry-run`):
 
 ```bash
 python main.py --config config.example.yaml --dry-run
 ```
 
-Run and update SQLite + digest:
+Normal çalıştır (SQLite + Markdown özet + webhook bildirimleri):
 
 ```bash
 python main.py --config config.example.yaml
 ```
 
-## Tests
+## Testler
 
 ```bash
 python -m unittest discover -s tests -v
